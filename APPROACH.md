@@ -2,16 +2,16 @@
 
 ## Problem Framing
 
-The assignment is best treated as a grounded recommender, not an open-ended
+The product is designed as a grounded recommender, not an open-ended
 chatbot. The service accepts full stateless conversation history, reconstructs
 the user's latest assessment-selection intent, and either clarifies, refuses,
 compares, or returns a catalog-backed shortlist. I optimized first for hard
-evals: exact schema, no server-side conversation state, max 10 recommendations,
-and URLs only from the SHL catalog.
+requirements: a stable schema, no server-side conversation state, a maximum of
+10 recommendations, and URLs sourced only from the SHL catalog.
 
 The deployed API is available at
 `https://assessment-recommender-dglg.onrender.com`, with `/health` and `/chat`
-as the evaluator-facing endpoints.
+as the primary endpoints.
 
 ## Catalog and Retrieval
 
@@ -23,9 +23,10 @@ fields such as `duration_minutes`, `test_type_codes`, `aliases`, and
 
 Retrieval is implemented locally in `app/retriever.py`. I used a BM25-style
 lexical ranker instead of a hosted vector database because the catalog is small,
-the API has a 30 second timeout, and deterministic behavior is easier to test
-and defend. Ranking combines lexical score with field boosts for product names,
-aliases, categories, seniority, assessment type, and duration constraints.
+the request path benefits from low latency, and deterministic behavior is easier
+to test and explain. Ranking combines lexical score with field boosts for
+product names, aliases, categories, seniority, assessment type, and duration
+constraints.
 Lightweight query expansion handles common hiring phrases such as Java
 developer, contact center sales, graduate aptitude, personality, and
 stakeholder-facing roles.
@@ -62,8 +63,8 @@ Java, OPQ, or Verify assessments. I replaced it with BM25-style scoring plus
 explicit field boosts and used the replay harness to tune query expansion
 without introducing a brittle fixed script.
 
-## AI Tooling
+## Engineering Principles
 
-I used AI-assisted coding to scaffold modules, write tests, and iterate on
-retrieval/agent behavior. The final design remains deterministic, testable, and
-small enough to explain line by line in a technical deep dive.
+The implementation favors deterministic behavior, automated tests, and a small,
+inspectable codebase. Each recommendation can be traced back to catalog data and
+the ranking logic can be explained and tuned without relying on an opaque model.

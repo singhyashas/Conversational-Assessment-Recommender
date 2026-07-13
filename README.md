@@ -11,7 +11,7 @@ Deployed API base URL:
 https://assessment-recommender-dglg.onrender.com
 ```
 
-Evaluator endpoints:
+Core endpoints:
 
 ```text
 GET  https://assessment-recommender-dglg.onrender.com/health
@@ -27,7 +27,7 @@ https://assessment-recommender-dglg.onrender.com/docs
 ## Features
 
 - `GET /health` readiness endpoint
-- `POST /chat` endpoint with the exact assignment response schema
+- `POST /chat` endpoint with a stable, typed response schema
 - catalog-only recommendations with names, URLs, and test type codes
 - clarification for vague requests
 - refinement from full stateless conversation history
